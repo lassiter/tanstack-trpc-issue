@@ -1,4 +1,4 @@
-import { fooRouter } from "../routers/requests.js";
+import { fooRouter } from "../routers/foo.js";
 import { createTRPCRouter } from "./procedures.js";
 
 export const appRouter = createTRPCRouter({

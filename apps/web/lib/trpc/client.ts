@@ -41,4 +41,6 @@ export const test = createTRPCOptionsProxy<AppRouter>({
   queryClient: getQueryClient(),
 });
 
+test.foo.create.mutationOptions()
+
 export const queryClient = getQueryClient();

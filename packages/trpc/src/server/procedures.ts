@@ -9,7 +9,7 @@ interface AuthenticatedContext extends TRPCContext {
 
 // Create a more specific context type for workspace-scoped operations
 interface WorkspaceContext extends AuthenticatedContext {
-  workspaceId: NonNullable<TRPCContext["workspaceId"]>;
+  bazId: NonNullable<TRPCContext["bazId"]>;
 }
 
 const t = initTRPC.context<TRPCContext>().create({
@@ -40,7 +40,7 @@ const enforceWorkspaceAccess = t.middleware(({ ctx, next }) => {
   if (!ctx.user) {
     throw new TRPCError({ code: "UNAUTHORIZED" });
   }
-  if (!ctx.workspaceId) {
+  if (!ctx.bazId) {
     throw new TRPCError({
       code: "PRECONDITION_FAILED",
       message: "Workspace context required",
@@ -50,7 +50,7 @@ const enforceWorkspaceAccess = t.middleware(({ ctx, next }) => {
     ctx: {
       ...ctx,
       user: ctx.user,
-      workspaceId: ctx.workspaceId,
+      bazId: ctx.bazId,
     } as WorkspaceContext,
   });
 });
@@ -74,5 +74,5 @@ const procedures = createProcedures();
 // TypeScript errors when removed:
 // - TS2742: The inferred type cannot be named without a reference to '@supabase/supabase-js'
 // - TS4023: Exported variable has or is using name from external module but cannot be named
-export const protectedProcedure = procedures.protectedProcedure as any;
-export const workspaceProcedure = procedures.workspaceProcedure as any;
+export const protectedProcedure = procedures.protectedProcedure;
+export const workspaceProcedure = procedures.workspaceProcedure;

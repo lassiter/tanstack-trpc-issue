@@ -1,0 +1,18 @@
+{
+  "name": "@repro/common",
+  "version": "0.0.1",
+  "type": "module",
+  "exports": {
+    "./query-client": "./src/query-client.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.79.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3"
+  }
+}

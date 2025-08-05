@@ -1,5 +1,4 @@
-import { fetchRequestHandler } from '@trpc/server/adapters/fetch';
-import { appRouter, createTRPCContext } from '@repro/trpc/server';
+import { appRouter, createTRPCContext, fetchRequestHandler } from '@repro/trpc/server';
 
 const handler = (req: Request) =>
   fetchRequestHandler({
